@@ -4,10 +4,10 @@ A local Python CLI reviews two explicit Git commits and produces advisory findin
 
 ## Run it
 
-To create a checkout from the delivered offline Git bundle:
+Clone the public repository with Git:
 
 ```sh
-git clone Project-21-Secure-Code-Review.bundle secure-review
+git clone https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform.git secure-review
 cd secure-review
 ```
 
@@ -98,7 +98,7 @@ Other known misses include function-local or conditional imports, wrappers, runt
 
 The standard-library suite covers Git reference resolution, byte-stable reports, Markdown/JSON consistency, same-line calls, alias ambiguity, multiline anchors, syntax errors, size and time limits, and skip policies. A temporary-repository test fingerprints every regular file, including the index and object files, before and after scanning a staged, unstaged and untracked checkout. It configures unavailable diff helpers, sets interfering environment variables and checks the Git arguments and results.
 
-The independent saved-evidence test rebuilds fixture commits, checks blob IDs against Git, cross-checks line membership with Python's diff algorithm, reads Markdown locations, and calculates both metrics from label sets without invoking the production scorer. The workflow in `.github/workflows/check.yml` runs the suite, demo, frozen rescoring and regeneration on Ubuntu. Hosted execution awaits publication.
+The independent saved-evidence test rebuilds fixture commits, checks blob IDs against Git, cross-checks line membership with Python's diff algorithm, reads Markdown locations, and calculates both metrics from label sets without invoking the production scorer. The first hosted run on Ubuntu passed all 21 tests, ran the demo and reproduced the saved evaluation. [GitHub Actions run](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/actions/runs/46337068367)
 
 The MVP uses deterministic advisory records only. Local model manifests were present, but the two fixed rationales already summarize the observations and preserve byte-for-byte reproducibility. No model inference is part of this release. Build estimates, checks and the skills used are in [the verification record](VERIFICATION.md).
 

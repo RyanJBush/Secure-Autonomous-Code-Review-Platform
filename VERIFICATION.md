@@ -10,7 +10,7 @@ Verified November 29, 2026 on Windows with Python 3.13.7 and Git 2.55.0.windows.
 | Incomplete coverage | Pass. Dev had 4 analyzed, 1 skipped, 1 parse error. Held-out had 10 analyzed, 3 skipped, 1 parse error. Parser timeout and inventory truncation were exercised separately. | Coverage records in each saved review, plus integration tests |
 | Frozen held-out metrics | Pass. The scorer reproduced four metric records. A separate test used set intersections and differences over saved locations and manual labels. | `python -B evaluate.py --verify evidence`, `tests/test_evidence.py` |
 | Deterministic regeneration | Pass. All 11 evaluation artifacts from the clean checkout matched saved bytes by SHA-256. Both demo report files also matched. Checkout status was clean afterward. | `python -B evaluate.py --out ../p21-evaluation`, raw reports and totals under `evidence/` |
-| Hosted CI | Workflow prepared. No hosted run was observed. | `.github/workflows/check.yml` |
+| Hosted CI | Pass on Ubuntu at `6c252f0`. All 21 tests passed in 2.065 s. The demo, frozen rescoring, regeneration and evidence comparison passed. | [First hosted run](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/actions/runs/46337068367) |
 
 The held-out head is `9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda`. For the changed-line mode, four of four emitted findings matched changed labels, out of five expected. Full-file mode emitted the same four correct findings plus three unchanged locations. The remaining missed call and its cause are documented in the README. This was an automated local audit by the implementer using an independent calculation; the work has not received external review.
 
