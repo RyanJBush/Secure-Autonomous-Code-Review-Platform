@@ -1,0 +1,29 @@
+{
+  "changed": [
+    [
+      "demo file.py",
+      "PY-SHELL-001",
+      6
+    ],
+    [
+      "loader.py",
+      "PY-YAML-001",
+      2
+    ]
+  ],
+  "unchanged": [
+    [
+      "demo file.py",
+      "PY-SHELL-001",
+      2
+    ]
+  ],
+  "coverage": {
+    "demo file.py": "analyzed",
+    "loader.py": "analyzed",
+    "safe.py": "analyzed",
+    "shadow.py": "analyzed",
+    "invalid.py": "error",
+    "notes.txt": "skipped"
+  }
+}

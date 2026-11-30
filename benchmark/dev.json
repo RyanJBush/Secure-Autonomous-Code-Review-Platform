@@ -1,0 +1,13 @@
+{
+  "base": {
+    "demo file.py": "import subprocess as sp\nsp.run(args, shell=True)\nflag = False\n"
+  },
+  "head": {
+    "demo file.py": "import subprocess as sp\nsp.run(args, shell=True)\nflag = True\nsp.run(\n    args,\n    shell=True,\n)\n",
+    "loader.py": "from yaml import unsafe_load as load\nload(document)\n",
+    "safe.py": "import yaml\nimport subprocess\nsubprocess.run(args, shell=False)\nyaml.safe_load(document)\n",
+    "shadow.py": "import yaml as codec\ndef parse(codec):\n    return codec.unsafe_load(data)\n",
+    "invalid.py": "def missing(\n",
+    "notes.txt": "synthetic text\n"
+  }
+}

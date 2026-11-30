@@ -1,0 +1,62 @@
+{
+  "changed": [
+    [
+      "service/client calls.py",
+      "PY-SHELL-001",
+      2
+    ],
+    [
+      "parse.py",
+      "PY-YAML-001",
+      2
+    ],
+    [
+      "lines.py",
+      "PY-SHELL-001",
+      5
+    ],
+    [
+      "direct.py",
+      "PY-YAML-001",
+      3
+    ],
+    [
+      "scope.py",
+      "PY-SHELL-001",
+      2
+    ]
+  ],
+  "unchanged": [
+    [
+      "old.py",
+      "PY-YAML-001",
+      3
+    ],
+    [
+      "old.py",
+      "PY-SHELL-001",
+      4
+    ],
+    [
+      "argument.py",
+      "PY-YAML-001",
+      2
+    ]
+  ],
+  "coverage": {
+    "service/client calls.py": "analyzed",
+    "parse.py": "analyzed",
+    "lines.py": "analyzed",
+    "old.py": "analyzed",
+    "argument.py": "analyzed",
+    "direct.py": "analyzed",
+    "scope.py": "analyzed",
+    "safe.py": "analyzed",
+    "rebound.py": "analyzed",
+    "param.py": "analyzed",
+    "new name.py": "skipped",
+    "removed.py": "skipped",
+    "notes.md": "skipped",
+    "broken.py": "error"
+  }
+}

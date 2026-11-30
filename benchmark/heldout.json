@@ -1,0 +1,26 @@
+{
+  "base": {
+    "service/client calls.py": "from subprocess import check_call as check\ncheck(args, shell=False)\n",
+    "parse.py": "import yaml as y\nresult = y.safe_load(data)\n",
+    "lines.py": "import subprocess\nsubprocess.Popen(\n    args,\n    shell=(\n        False\n    ),\n)\n",
+    "old.py": "import yaml\nimport subprocess\nyaml.unsafe_load(data)\nsubprocess.call(args, shell=True)\nflag = 0\n",
+    "argument.py": "from yaml import unsafe_load\nunsafe_load(\n    old_data\n)\n",
+    "old name.py": "import yaml\nyaml.unsafe_load(data)\n",
+    "removed.py": "old = True\n"
+  },
+  "head": {
+    "service/client calls.py": "from subprocess import check_call as check\ncheck(args, shell=True)\n",
+    "parse.py": "import yaml as y\nresult = y.unsafe_load(data)\n",
+    "lines.py": "import subprocess\nsubprocess.Popen(\n    args,\n    shell=(\n        True\n    ),\n)\n",
+    "old.py": "import yaml\nimport subprocess\nyaml.unsafe_load(data)\nsubprocess.call(args, shell=True)\nflag = 1\n",
+    "argument.py": "from yaml import unsafe_load\nunsafe_load(\n    new_data\n)\n",
+    "direct.py": "from yaml import unsafe_load as decode\ndef parse():\n    return decode(document)\n",
+    "scope.py": "import subprocess as proc\nproc.run(args, shell=True)\ndef unrelated(proc):\n    return proc.name\n",
+    "safe.py": "import subprocess as sp\nimport yaml as y\nsp.check_output(args, shell=False)\ny.safe_load(data)\n# sp.run(args, shell=True)\n",
+    "rebound.py": "from yaml import unsafe_load as read\nread = app_reader\nread(data)\n",
+    "param.py": "import subprocess\ndef call(subprocess):\n    subprocess.run(args, shell=True)\n",
+    "new name.py": "import yaml\nyaml.unsafe_load(data)\n",
+    "notes.md": "synthetic fixture\n",
+    "broken.py": "def parse(:\n"
+  }
+}
