@@ -4,6 +4,13 @@ A local Python CLI reviews two explicit Git commits and produces advisory findin
 
 ## Run it
 
+To create a checkout from the delivered offline Git bundle:
+
+```sh
+git clone Project-21-Secure-Code-Review.bundle secure-review
+cd secure-review
+```
+
 From the trusted project directory, run these commands in PowerShell or a terminal. Each output argument names a **new directory** under an existing parent. Use a different name for a second run.
 
 ```sh
@@ -94,3 +101,5 @@ The standard-library suite covers Git reference resolution, byte-stable reports,
 The independent saved-evidence test rebuilds fixture commits, checks blob IDs against Git, cross-checks line membership with Python's diff algorithm, reads Markdown locations, and calculates both metrics from label sets without invoking the production scorer. The workflow in `.github/workflows/check.yml` runs the suite, demo, frozen rescoring and regeneration on Ubuntu. Hosted execution awaits publication.
 
 The MVP uses deterministic advisory records only. Local model manifests were present, but the two fixed rationales already summarize the observations and preserve byte-for-byte reproducibility. No model inference is part of this release. Build estimates, checks and the skills used are in [the verification record](VERIFICATION.md).
+
+Reference documentation for the Git diff controls, Python call semantics and loader recommendations is available from [Git](https://git-scm.com/docs/git-diff), [Python](https://docs.python.org/3/library/subprocess.html#security-considerations) and [PyYAML](https://pyyaml.org/wiki/PyYAMLDocumentation).
