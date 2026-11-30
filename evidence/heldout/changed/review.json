@@ -1,0 +1,150 @@
+{
+  "base": "96849ca6a157bbdd3195118a58a84187915d498d",
+  "counts": {
+    "analyzed": 10,
+    "error": 1,
+    "skipped": 3
+  },
+  "coverage": [
+    {
+      "blob": "ba163a72e15279789819d367c7d7a7c402d4209a",
+      "change": "M",
+      "path": "argument.py",
+      "status": "analyzed"
+    },
+    {
+      "change": "A",
+      "path": "broken.py",
+      "reason": "invalid Python source or encoding",
+      "status": "error"
+    },
+    {
+      "blob": "35e5421c69d44aa4cebe1d31ab4ef039fe32d608",
+      "change": "A",
+      "path": "direct.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "9746786d0c6153e1598877d2e71b49756be83277",
+      "change": "M",
+      "path": "lines.py",
+      "status": "analyzed"
+    },
+    {
+      "change": "R100",
+      "path": "new name.py",
+      "previous_path": "old name.py",
+      "reason": "exact-content rename; no changed head lines",
+      "status": "skipped"
+    },
+    {
+      "change": "A",
+      "path": "notes.md",
+      "reason": "unsupported extension",
+      "status": "skipped"
+    },
+    {
+      "blob": "1292101b1169d1190a097f6f0d88fe99085fa0c5",
+      "change": "M",
+      "path": "old.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "cf16147201165f07b1de22ad0aab46cfe678f2eb",
+      "change": "A",
+      "path": "param.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "85034c65be7fb5fcc5a337697eff2f413f4af242",
+      "change": "M",
+      "path": "parse.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "a8c26a0a8cd04caa6e82a0cb28eed94c2a6b3ccb",
+      "change": "A",
+      "path": "rebound.py",
+      "status": "analyzed"
+    },
+    {
+      "change": "D",
+      "path": "removed.py",
+      "reason": "deleted; no head blob",
+      "status": "skipped"
+    },
+    {
+      "blob": "2685c337040da95e47145913c40dba0435d06607",
+      "change": "A",
+      "path": "safe.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "c7302486fb2a66f0dbcd8f0d643d436007f90c13",
+      "change": "A",
+      "path": "scope.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "700e8694d42a191aa6fcc33e91ef9c2b2865a828",
+      "change": "M",
+      "path": "service/client calls.py",
+      "status": "analyzed"
+    }
+  ],
+  "findings": [
+    {
+      "anchor_column": 12,
+      "anchor_end": 3,
+      "anchor_start": 3,
+      "changed": true,
+      "head": "9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda",
+      "line": 3,
+      "path": "direct.py",
+      "rationale": "This call selects PyYAML's unsafe loader, which can construct Python objects.",
+      "remediation": "Use yaml.safe_load for ordinary YAML data and validate the expected structure.",
+      "rule": "PY-YAML-001"
+    },
+    {
+      "anchor_column": 5,
+      "anchor_end": 6,
+      "anchor_start": 4,
+      "changed": true,
+      "head": "9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda",
+      "line": 5,
+      "path": "lines.py",
+      "rationale": "This subprocess call explicitly enables shell parsing. Its arguments may be interpreted as shell syntax.",
+      "remediation": "Check whether shell features are needed. Prefer an argument list with shell=False.",
+      "rule": "PY-SHELL-001"
+    },
+    {
+      "anchor_column": 10,
+      "anchor_end": 2,
+      "anchor_start": 2,
+      "changed": true,
+      "head": "9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda",
+      "line": 2,
+      "path": "parse.py",
+      "rationale": "This call selects PyYAML's unsafe loader, which can construct Python objects.",
+      "remediation": "Use yaml.safe_load for ordinary YAML data and validate the expected structure.",
+      "rule": "PY-YAML-001"
+    },
+    {
+      "anchor_column": 13,
+      "anchor_end": 2,
+      "anchor_start": 2,
+      "changed": true,
+      "head": "9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda",
+      "line": 2,
+      "path": "service/client calls.py",
+      "rationale": "This subprocess call explicitly enables shell parsing. Its arguments may be interpreted as shell syntax.",
+      "remediation": "Check whether shell features are needed. Prefer an argument list with shell=False.",
+      "rule": "PY-SHELL-001"
+    }
+  ],
+  "head": "9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda",
+  "mode": "changed",
+  "scan_errors": [],
+  "schema": 1,
+  "status": "partial"
+}
