@@ -1,0 +1,89 @@
+{
+  "base": "9766185ce243edae97e125d7722de75b1ecb234b",
+  "counts": {
+    "analyzed": 4,
+    "error": 1,
+    "skipped": 1
+  },
+  "coverage": [
+    {
+      "blob": "759dd393defd295a738e48d301b5f8cb3e742a46",
+      "change": "M",
+      "path": "demo file.py",
+      "status": "analyzed"
+    },
+    {
+      "change": "A",
+      "path": "invalid.py",
+      "reason": "invalid Python source or encoding",
+      "status": "error"
+    },
+    {
+      "blob": "32d520a6b697b6625018bd4fd612ed6fe0846ff0",
+      "change": "A",
+      "path": "loader.py",
+      "status": "analyzed"
+    },
+    {
+      "change": "A",
+      "path": "notes.txt",
+      "reason": "unsupported extension",
+      "status": "skipped"
+    },
+    {
+      "blob": "60bb37ecce3c4fce164d7875d7d50185df3d7cbe",
+      "change": "A",
+      "path": "safe.py",
+      "status": "analyzed"
+    },
+    {
+      "blob": "058b5a92418648df7248252fde2b88eff6815a3f",
+      "change": "A",
+      "path": "shadow.py",
+      "status": "analyzed"
+    }
+  ],
+  "findings": [
+    {
+      "anchor_column": 14,
+      "anchor_end": 2,
+      "anchor_start": 2,
+      "changed": false,
+      "head": "89328d6a620ef31f71ccfd15f7a29551c1b5ce26",
+      "line": 2,
+      "path": "demo file.py",
+      "rationale": "This subprocess call explicitly enables shell parsing. Its arguments may be interpreted as shell syntax.",
+      "remediation": "Check whether shell features are needed. Prefer an argument list with shell=False.",
+      "rule": "PY-SHELL-001"
+    },
+    {
+      "anchor_column": 5,
+      "anchor_end": 6,
+      "anchor_start": 6,
+      "changed": true,
+      "head": "89328d6a620ef31f71ccfd15f7a29551c1b5ce26",
+      "line": 6,
+      "path": "demo file.py",
+      "rationale": "This subprocess call explicitly enables shell parsing. Its arguments may be interpreted as shell syntax.",
+      "remediation": "Check whether shell features are needed. Prefer an argument list with shell=False.",
+      "rule": "PY-SHELL-001"
+    },
+    {
+      "anchor_column": 1,
+      "anchor_end": 2,
+      "anchor_start": 2,
+      "changed": true,
+      "head": "89328d6a620ef31f71ccfd15f7a29551c1b5ce26",
+      "line": 2,
+      "path": "loader.py",
+      "rationale": "This call selects PyYAML's unsafe loader, which can construct Python objects.",
+      "remediation": "Use yaml.safe_load for ordinary YAML data and validate the expected structure.",
+      "rule": "PY-YAML-001"
+    }
+  ],
+  "head": "89328d6a620ef31f71ccfd15f7a29551c1b5ce26",
+  "mode": "full",
+  "scan_errors": [],
+  "schema": 1,
+  "status": "partial"
+}

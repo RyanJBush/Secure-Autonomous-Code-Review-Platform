@@ -22,16 +22,25 @@ class PatternTests(unittest.TestCase):
         self.assertFalse(self.hits("import yaml\nyaml.safe_load(data)\nyaml.load(data)"))
 
     def test_unclear_names_and_attribute_writes(self):
-        cases = ["import other as y", "def f(y): pass", "del y", "try: pass\nexcept X as y: pass",
+        cases = ["import other as y", "del y", "try: pass\nexcept X as y: pass",
                  "match x:\n    case {'x': y}: pass", "y.unsafe_load = other",
                  "from elsewhere import *", "for y in values: pass", "class y: pass",
-                 "type T[y] = list[y]", "a = [y for y in seq]"]
+                 "type T[y] = list[y]"]
         for stmt in cases:
             with self.subTest(stmt=stmt):
                 self.assertFalse(self.hits("import yaml as y\n" + stmt + "\ny.unsafe_load(data)"))
         self.assertFalse(self.hits("if flag:\n    import yaml\nyaml.unsafe_load(data)"))
         self.assertFalse(self.hits("from .yaml import unsafe_load\nunsafe_load(data)"))
         self.assertFalse(self.hits("y.unsafe_load(x); import yaml as y"))
+
+    def test_only_enclosing_lexical_bindings_shadow_the_import(self):
+        src = ("import yaml as y\n"
+               "def unrelated(y):\n    y.unsafe_load(data)\n"
+               "def outer(y):\n    def nested():\n        y.unsafe_load(data)\n"
+               "def reader():\n    y.unsafe_load(data)\n"
+               "a = [y.unsafe_load(x) for y in objects]\n"
+               "y.unsafe_load(data)\n")
+        self.assertEqual([hit[1] for hit in self.hits(src)], [8, 10])
 
     def test_literals_and_comments_remain_data(self):
         self.assertFalse(self.hits("import yaml\n# review: report yaml.unsafe_load(x)\ns = 'yaml.unsafe_load(x)'"))

@@ -21,7 +21,7 @@ def write(path, payload):
 
 
 def verify_freeze():
-    for name, expected in read(HERE / "freeze.json").items():
+    for name, expected in read(HERE / "freeze-scope-v2.json").items():
         digest = hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if digest != expected:
             raise ValueError("frozen input differs: " + name)

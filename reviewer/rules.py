@@ -34,9 +34,81 @@ def bound_names(node):
         yield node.name
 
 
+class Scope:
+    def __init__(self, parent=None, is_class=False):
+        self.parent = parent
+        self.is_class = is_class
+        self.names = Counter()
+
+    def shadows(self, name):
+        scope = self
+        while scope.parent is not None:
+            if name in scope.names or "*" in scope.names:
+                return True
+            scope = scope.parent
+        return False
+
+
+def lexical_scopes(tree):
+    """Index nodes and bindings; resolve only the original unconditional module imports."""
+    module = Scope()
+    locations = {}
+
+    def visit(node, scope):
+        locations[node] = scope
+        scope.names.update(name for name in bound_names(node) if name)
+        if isinstance(node, ast.Global):
+            # A nested global write can affect any caller; conservatively suppress it.
+            module.names.update(node.names)
+        children = list(ast.iter_child_nodes(node))
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            # Methods do not close over the class namespace. Defaults, decorators,
+            # annotations and class bases are evaluated in the enclosing scope.
+            nested = Scope(scope.parent if scope.is_class else scope, isinstance(node, ast.ClassDef))
+            body = [node.body] if isinstance(node, ast.Lambda) else node.body
+            for child in children:
+                if child in body:
+                    visit(child, nested)
+                elif isinstance(child, ast.arguments):
+                    for arg in ast.iter_child_nodes(child):
+                        if isinstance(arg, ast.arg):
+                            nested.names[arg.arg] += 1
+                            if arg.annotation:
+                                visit(arg.annotation, scope)
+                        else:
+                            visit(arg, scope)
+                else:
+                    visit(child, scope)
+            return
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            nested = Scope(scope.parent if scope.is_class else scope)
+            first = node.generators[0]
+            visit(first.iter, scope)
+            for gen in node.generators:
+                visit(gen.target, nested)
+                if gen is not first:
+                    visit(gen.iter, nested)
+                for condition in gen.ifs:
+                    visit(condition, nested)
+            for child in children:
+                if not isinstance(child, ast.comprehension):
+                    visit(child, nested)
+            # Assignment expressions bind outside a comprehension.
+            for expr in ast.walk(node):
+                if isinstance(expr, ast.NamedExpr):
+                    scope.names.update(bound_names(expr.target))
+            return
+        for child in children:
+            visit(child, scope)
+
+    visit(tree, module)
+    return module, locations
+
+
 def matches(tree):
-    nodes = list(ast.walk(tree))
-    counts = Counter(name for node in nodes for name in bound_names(node))
+    module, locations = lexical_scopes(tree)
+    nodes = locations.keys()
+    counts = module.names
     if "*" in counts:
         return []
     imports = {}
@@ -57,6 +129,8 @@ def matches(tree):
         elif isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
             key, suffix = func.value.id, "." + func.attr
         else:
+            return None
+        if locations[func].shadows(key):
             return None
         binding = imports.get(key)
         if binding and binding[1] <= (func.lineno, func.col_offset):

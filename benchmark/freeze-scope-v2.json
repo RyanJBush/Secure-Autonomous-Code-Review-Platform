@@ -1,0 +1,17 @@
+{
+  "benchmark/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "benchmark/dev.json": "55a066c557381500e73d7fe4437c1dc2eeb060ccb416e1a43187a85071cabd87",
+  "benchmark/dev_labels.json": "2771f58fe3324a8d59c08972f3a85c3f68c570bd00b750d49beaa23a9de1fd90",
+  "benchmark/fixtures.py": "e630537e03404bd4570a9b5b47e7db38c06fce311ab747a85a4c3af412a9c354",
+  "benchmark/heldout.json": "1879e6abe3808b1e76944cd47bacea989c62fd77b05cee3cd0e8b5eeec339836",
+  "benchmark/heldout_labels.json": "0f39f6c60956409ae150be8e58786603e19a94c8163f5334b397b86b8c4d8cec",
+  "benchmark/protocol.md": "fea5c15a5abd8f90ab6bf404a94fec69e3a9d3939f389a781e3cc625a7565dc8",
+  "benchmark/score.py": "5639ed34ada5e2eb976bf4b0fa64cba7cc3d7fe8e687b9a90f8548329e99887c",
+  "evaluate.py": "762c9ea550fb84264fdb10e57edbaa6d32ecd5bae2bf051a4f720d920fc03d1f",
+  "review.py": "a3156d3d93d61d2f9a6fbe9aa685ed77cf36ca708c4cd44d3fa16a44b75c8b18",
+  "reviewer/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "reviewer/gitread.py": "b46a6bb473bf4089c008d1d643b6ba826a8c236a2caf11ceb217d6d1045c3e8e",
+  "reviewer/report.py": "5f84c0558d9e2e710bc6773dbaff3863f2979a41ea755c5fa9c2e17b47c57aa4",
+  "reviewer/rules.py": "c699609dccbd5948dde11a09ae5d4f5c52db22a4d83e94a28f84c099de80db3b",
+  "reviewer/scan.py": "b6d53ff6d5bc5063b2a39bae3048f2eb34369a697398877a9bae6f0712b3d5ea"
+}
