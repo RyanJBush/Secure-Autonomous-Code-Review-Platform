@@ -1,0 +1,82 @@
+{
+  "dev": {
+    "changed": {
+      "analyzed": 4,
+      "correct": 2,
+      "errors": 1,
+      "false": 0,
+      "missed": 0,
+      "precision": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "skipped": 1,
+      "unchanged_noise": 0
+    },
+    "full": {
+      "analyzed": 4,
+      "correct": 2,
+      "errors": 1,
+      "false": 0,
+      "missed": 0,
+      "precision": {
+        "denominator": 3,
+        "numerator": 2,
+        "value": 0.6666666666666666
+      },
+      "recall": {
+        "denominator": 2,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "skipped": 1,
+      "unchanged_noise": 1
+    }
+  },
+  "heldout": {
+    "changed": {
+      "analyzed": 10,
+      "correct": 5,
+      "errors": 1,
+      "false": 0,
+      "missed": 0,
+      "precision": {
+        "denominator": 5,
+        "numerator": 5,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 5,
+        "numerator": 5,
+        "value": 1.0
+      },
+      "skipped": 3,
+      "unchanged_noise": 0
+    },
+    "full": {
+      "analyzed": 10,
+      "correct": 5,
+      "errors": 1,
+      "false": 0,
+      "missed": 0,
+      "precision": {
+        "denominator": 8,
+        "numerator": 5,
+        "value": 0.625
+      },
+      "recall": {
+        "denominator": 5,
+        "numerator": 5,
+        "value": 1.0
+      },
+      "skipped": 3,
+      "unchanged_noise": 3
+    }
+  }
+}

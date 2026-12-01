@@ -59,7 +59,7 @@ Coverage is **partial**. Four files were analyzed. `notes.txt` has an unsupporte
 | PY-SHELL-001 | An explicit literal `shell=True` on `subprocess.run`, `Popen`, `call`, `check_call` or `check_output` | Check whether shell interpretation is necessary and whether an argument list with `shell=False` works |
 | PY-YAML-001 | An explicit call to `yaml.unsafe_load` | Consider `yaml.safe_load` and validate the data shape required by the application |
 
-Unconditional top-level `import subprocess as sp`, `import yaml as y` and absolute `from … import … as …` forms are recognized, including imports without an alias. A module attribute or directly imported function must have a uniquely recognized binding preceding the call. An assignment, deletion, parameter, other import or supported pattern binding with the same name suppresses that name across the file. A wildcard import suppresses all matches. Direct writes to recognized module attributes suppress the affected callable. This trades recall for simpler, auditable decisions.
+Unconditional top-level `import subprocess as sp`, `import yaml as y` and absolute `from … import … as …` forms are recognized, including imports without an alias. A module attribute or directly imported function must have a uniquely recognized binding preceding the call. Assignments, parameters, imports and pattern bindings suppress matches inside the lexical scope that binds the name and inside its closures. Module-level ambiguity and explicit global declarations remain conservative. A wildcard import suppresses all matches. Direct writes to recognized module attributes suppress the affected callable. This trades recall for simpler, auditable decisions.
 
 The YAML anchor is the callable selector. The subprocess rule examines the explicit keyword first, then the callable selector. A match requires an added or replaced head line within an anchor. An edit confined to a separate argument on another line does not qualify. The line is the first changed line in the selected anchor. Two changed anchors on one call yield one finding. Distinct calls sharing a line retain separate starting columns. Lines are 1-based. The anchor column is a 1-based UTF-8 byte column on the *first* anchor line.
 
@@ -77,7 +77,13 @@ The limits are 128 inventoried entries for analysis, a 256 KiB raw inventory, 96
 
 Use a trusted Python/Git installation, a stable local filesystem and an output parent under your control. This reader assumes ordinary Git metadata and object files. It is not an OS sandbox for hostile filesystems or damaged Git binaries. Linked worktrees, shared object alternates, bare repositories, remote URLs, reftable, SHA-256 object repositories and non-UTF-8 source are outside this release's support. A hard interruption during report writes can leave an incomplete output directory; rerun into a new one.
 
-## Frozen evaluation
+## Scope-aware comparison
+
+The revised rules recovered the changed finding in `scope.py`. On the same five labeled held-out findings, changed-line recall rose from 4/5 to 5/5, with zero other findings. Full-file mode recovered the same finding and still reported three labeled unchanged findings. Coverage and the fixture inputs were identical in both runs. This is a correction on a known miss in the existing benchmark.
+
+Run `python -B evaluate.py --out fresh-scope-results` to replay or `python -B evaluate.py --verify results/scope-v2` to rescore the [saved comparison](results/scope-v2/metrics.json). The [v2 manifest](benchmark/freeze-scope-v2.json) pins the revised worker and evaluator together with the original fixture and labels.
+
+## Original frozen evaluation
 
 The [protocol](benchmark/protocol.md) defines matching and metric denominators. Inputs, labels, rules and scoring code were committed at `27058527f3e37c8829cf3d847061fecfa884da60` before the first held-out run. [The freeze manifest](benchmark/freeze.json) verifies those inputs. Raw JSON and Markdown reports for each split and mode sit beside the [saved totals](evidence/metrics.json).
 
@@ -90,7 +96,7 @@ The [protocol](benchmark/protocol.md) defines matching and metric denominators. 
 
 Both modes analyzed the same 4 development files with 1 skipped file and 1 parse error. Both analyzed 10 held-out files with 3 skipped files and 1 parse error. The latter skips were an exact rename, a deletion and a Markdown file. Unchanged noise counts against precision. A zero denominator is stored as JSON null.
 
-The missed shell call is in `scope.py` on line 2. An unrelated function uses the same name as a parameter. The file-wide ambiguity rule suppresses the legitimate match. These fixtures and labels are small and author-designed. They exercise specified behavior and do not establish accuracy on production repositories.
+In the original run, the missed shell call was in `scope.py` on line 2. An unrelated function uses the same name as a parameter. The original file-wide ambiguity rule suppressed that match. These fixtures and labels are small and author-designed. They exercise specified behavior and do not establish accuracy on production repositories.
 
 Other known misses include function-local or conditional imports, wrappers, runtime aliases, dictionary expansion, nonliteral shell flags and indirect deserialization. Dynamic monkey-patching and module identity at runtime are unresolved. A positive finding does not establish input provenance, reachability or exploitability. A reviewer decides whether the code requires a change.
 
