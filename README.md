@@ -79,9 +79,13 @@ Use a trusted Python/Git installation, a stable local filesystem and an output p
 
 ## Scope-aware comparison
 
-The revised rules recovered the changed finding in `scope.py`. On the same five labeled held-out findings, changed-line recall rose from 4/5 to 5/5, with zero other findings. Full-file mode recovered the same finding and still reported three labeled unchanged findings. Coverage and the fixture inputs were identical in both runs. This is a correction on a known miss in the existing benchmark.
+The revised rules recovered the changed finding in `scope.py`. On the same five labeled held-out findings, changed-line recall rose from 4/5 to 5/5, with zero other findings. Full-file mode recovered the same finding and still reported three labeled unchanged findings. Coverage and the fixture inputs were identical in both runs.
+
+**This 5/5 is a post-hoc regression check on the known miss, not an unbiased held-out estimate.** The rule change was designed after the original held-out run exposed the `scope.py` miss, and it is rescored on the same held-out fixtures. No fresh held-out split was added. The saved metrics carry the same label in their `notes.heldout` field. The original 4/5 below remains the only held-out figure produced under the protocol.
 
 Run `python -B evaluate.py --out fresh-scope-results` to replay or `python -B evaluate.py --verify results/scope-v2` to rescore the [saved comparison](results/scope-v2/metrics.json). The [v2 manifest](benchmark/freeze-scope-v2.json) pins the revised worker and evaluator together with the original fixture and labels.
+
+`--verify` selects the manifest recorded for each results directory: `evidence/` is rescored against [freeze.json](benchmark/freeze.json) and `results/scope-v2/` against the v2 manifest. Rescoring enforces the fixtures, labels, protocol and scorer digests. It lists, without enforcing, the producer files (`evaluate.py`, `review.py`, `reviewer/`) that have changed since that freeze, because rescoring does not run them. `--out` runs the current code, so it checks every entry of [freeze-scope-v2.1.json](benchmark/freeze-scope-v2.1.json). That manifest equals the v2 one except for the digest of `evaluate.py`, whose verification code changed. Scanning and scoring code did not change, and a fresh `--out` run still matches `results/scope-v2/` byte for byte.
 
 ## Original frozen evaluation
 
@@ -104,7 +108,7 @@ Other known misses include function-local or conditional imports, wrappers, runt
 
 The standard-library suite covers Git reference resolution, byte-stable reports, Markdown/JSON consistency, same-line calls, alias ambiguity, multiline anchors, syntax errors, size and time limits, and skip policies. A temporary-repository test fingerprints every regular file, including the index and object files, before and after scanning a staged, unstaged and untracked checkout. It configures unavailable diff helpers, sets interfering environment variables and checks the Git arguments and results.
 
-The independent saved-evidence test rebuilds fixture commits, checks blob IDs against Git, cross-checks line membership with Python's diff algorithm, reads Markdown locations, and calculates both metrics from label sets without invoking the production scorer. The first hosted run on Ubuntu passed all 21 tests, ran the demo and reproduced the saved evaluation. [GitHub Actions run](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/actions/runs/46337068367)
+The independent saved-evidence test rebuilds fixture commits, checks blob IDs against Git, cross-checks line membership with Python's diff algorithm, reads Markdown locations, and calculates both metrics from label sets without invoking the production scorer. The first hosted run on Ubuntu passed all 21 tests, ran the demo and reproduced the saved evaluation. The suite now has 28 tests (see the dated note in the verification record). [GitHub Actions run](https://github.com/RyanJBush/Secure-Autonomous-Code-Review-Platform/actions/runs/46337068367)
 
 The MVP uses deterministic advisory records only. Local model manifests were present, but the two fixed rationales already summarize the observations and preserve byte-for-byte reproducibility. No model inference is part of this release. Build estimates, checks and the skills used are in [the verification record](VERIFICATION.md).
 

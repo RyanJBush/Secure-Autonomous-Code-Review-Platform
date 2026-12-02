@@ -16,5 +16,6 @@ jobs:
       - run: python -B -m unittest discover -v
       - run: python -B demo.py --out "$RUNNER_TEMP/demo"
       - run: python -B evaluate.py --verify evidence
+      - run: python -B evaluate.py --verify results/scope-v2
       - run: python -B evaluate.py --out "$RUNNER_TEMP/evaluation"
       - run: git diff --no-index --exit-code -- results/scope-v2 "$RUNNER_TEMP/evaluation"
