@@ -14,6 +14,16 @@ Verified November 29, 2026 on Windows with Python 3.13.7 and Git 2.55.0.windows.
 
 The held-out head is `9fc7105fd6195044f629ad9dfc9f1e3bc20a8cda`. For the changed-line mode, four of four emitted findings matched changed labels, out of five expected. Full-file mode emitted the same four correct findings plus three unchanged locations. The remaining missed call and its cause are documented in the README. This was an automated local audit by the implementer using an independent calculation; the work has not received external review.
 
+## Update, December 1, 2026
+
+The table above records the original November 29 run and is unchanged. Since then:
+
+- The suite has 28 tests: 21 original, 1 added with the scope-aware rules (22), and 6 in `tests/test_verify.py` for manifest selection and the post-hoc label. Local run: `python -B -m unittest discover`, 28 tests OK on Windows with Python 3.13.7.
+- `evaluate.py --verify` now selects the manifest by results directory. `evidence/` is checked against `benchmark/freeze.json` and `results/scope-v2/` against `benchmark/freeze-scope-v2.json`. Before this change, every `--verify` run, including `--verify evidence`, checked the v2 manifest. Scoring inputs are enforced; producer files changed since each freeze are listed, not enforced. Local output for `evidence`: scoring inputs match `freeze.json`; `evaluate.py` and `reviewer/rules.py` differ and were not run.
+- `--out` checks `benchmark/freeze-scope-v2.1.json` in full. It is the v2 manifest with only the `evaluate.py` digest updated.
+- CI now runs the unittest suite, the demo, `--verify evidence`, `--verify results/scope-v2`, a fresh `--out` run and `git diff --no-index --exit-code` of that run against `results/scope-v2`. It no longer diffs against `evidence/`.
+- `results/scope-v2/metrics.json` was regenerated with `python -B evaluate.py --out` and only gained a `notes.heldout` field. It labels the 5/5 as a post-hoc regression check on the known miss, not an unbiased held-out estimate. Every other regenerated file is byte-identical.
+
 ## Effort and tools
 
 | Milestone | Planned engineering effort |

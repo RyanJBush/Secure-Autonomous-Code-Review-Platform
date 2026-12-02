@@ -78,5 +78,8 @@
       "skipped": 3,
       "unchanged_noise": 3
     }
+  },
+  "notes": {
+    "heldout": "post-hoc regression check on the known miss, not an unbiased held-out estimate: the scope-aware rule change was designed after the original held-out run and is rescored on the same held-out fixtures"
   }
 }

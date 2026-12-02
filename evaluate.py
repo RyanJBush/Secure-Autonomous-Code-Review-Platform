@@ -10,6 +10,15 @@ from reviewer.report import save
 from reviewer.scan import scan
 
 ROOT = HERE.parent
+# Manifest pinning the evaluator and implementation that `--out` runs now.
+CURRENT_MANIFEST = "freeze-scope-v2.1.json"
+# Each saved results directory is rescored against the manifest it was produced under.
+MANIFESTS = {"evidence": "freeze.json", "results/scope-v2": "freeze-scope-v2.json"}
+# Files that produce saved rows but are not executed when saved rows are rescored.
+PRODUCERS = ("evaluate.py", "review.py", "reviewer/")
+NOTES = {"heldout": "post-hoc regression check on the known miss, not an unbiased held-out estimate: "
+                    "the scope-aware rule change was designed after the original held-out run and is "
+                    "rescored on the same held-out fixtures"}
 
 
 def read(path):
@@ -20,11 +29,27 @@ def write(path, payload):
     path.write_text(json.dumps(payload, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def verify_freeze():
-    for name, expected in read(HERE / "freeze-scope-v2.json").items():
+def verify_freeze(manifest=CURRENT_MANIFEST, rescore_only=False):
+    """Check LF-normalized digests. With rescore_only, producer files are reported, not enforced."""
+    differing = []
+    for name, expected in read(HERE / manifest).items():
         digest = hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if digest != expected:
-            raise ValueError("frozen input differs: " + name)
+            if rescore_only and name.startswith(PRODUCERS):
+                differing.append(name)
+            else:
+                raise ValueError("frozen input differs from " + str(manifest) + ": " + name)
+    return differing
+
+
+def manifest_for(results):
+    try:
+        key = Path(results).resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        key = None
+    if key not in MANIFESTS:
+        raise SystemExit("no freeze manifest is recorded for results directory: " + str(results))
+    return MANIFESTS[key]
 
 
 def run(out):
@@ -39,11 +64,10 @@ def run(out):
             write(target / "commits.json", dict(base=base, head=head))
             for mode in ("changed", "full"):
                 save(scan(repo, base, head, mode), target / mode)
-    write(out / "metrics.json", recompute(out))
+    write(out / "metrics.json", dict(recompute(out), notes=NOTES))
 
 
 def recompute(out):
-    verify_freeze()
     totals = {}
     for split in ("dev", "heldout"):
         target = out / split
@@ -52,6 +76,17 @@ def recompute(out):
         totals[split] = {mode: score(read(target / mode / "review.json"), labels,
                                      mode=mode, **commits) for mode in ("changed", "full")}
     return totals
+
+
+def verify(results):
+    """Rescore saved rows against the manifest recorded for that results directory."""
+    manifest = manifest_for(results)
+    differing = verify_freeze(manifest, rescore_only=True)
+    saved = read(Path(results) / "metrics.json")
+    saved.pop("notes", None)
+    if recompute(Path(results)) != saved:
+        raise SystemExit("metrics differ")
+    return manifest, differing
 
 
 if __name__ == "__main__":
@@ -64,6 +99,7 @@ if __name__ == "__main__":
         run(args.out)
         print((args.out / "metrics.json").read_text())
     else:
-        if recompute(args.verify) != read(args.verify / "metrics.json"):
-            raise SystemExit("metrics differ")
-        print("Frozen inputs and all four saved metric records verified.")
+        manifest, differing = verify(args.verify)
+        print("Scoring inputs match benchmark/" + manifest + " and all four saved metric records verified.")
+        if differing:
+            print("Producer files that differ from that manifest (not run when rescoring): " + ", ".join(differing))
